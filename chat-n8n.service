@@ -1,0 +1,30 @@
+[Unit]
+Description=n8n Web Chat Interface Service
+After=network.target n8n.service
+Wants=n8n.service
+
+[Service]
+Type=simple
+# Ajusta el usuario si no deseas ejecutarlo como root (ej. User=root o User=n8n)
+User=root
+# Cambia /opt/n8n-chat-web por el directorio absoluto real donde instales la aplicación
+WorkingDirectory=/opt/n8n-chat-web
+ExecStart=/usr/bin/node server.js
+
+# Variables de entorno
+Environment=PORT=3000
+Environment=HOST=0.0.0.0
+Environment=N8N_WEBHOOK_URL=http://localhost:5678/webhook/REEMPLAZAR-CON-MI-PATH-REAL
+Environment=WEBHOOK_TIMEOUT_MS=30000
+
+# Políticas de reinicio automático
+Restart=always
+RestartSec=3
+
+# Salida de logs a journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=n8n-chat-web
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+{
+  "name": "n8n-chat-web",
+  "version": "1.0.0",
+  "description": "Interfaz de chat web ligera para n8n self-hosted en red privada Tailscale",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "n8n",
+    "chat",
+    "websocket",
+    "webhook"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  }
+}
